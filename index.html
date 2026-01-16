@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Poppins', sans-serif;
+}
+
+.contenedor{
+    width:90%;
+    max-width:420px;
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 25px 50px rgba(0,0,0,0.3);
+    animation: caer 1s ease;
+}
+
+@keyframes caer{
+    from{transform:translateY(-80px); opacity:0;}
+    to{transform:translateY(0); opacity:1;}
+}
+
+.imagen{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    transition:transform 1s ease, opacity 0.6s ease;
+}
+
+.texto{
+    padding:25px;
+    text-align:center;
+}
+
+.texto h1{
+    font-family:'Dancing Script', cursive;
+    font-size:32px;
+    color:#ff4d6d;
+    margin-bottom:15px;
+}
+
+.texto p{
+    font-size:18px;
+    color:#444;
+    min-height:70px;
+}
+
+button{
+    margin:20px auto 25px;
+    display:block;
+    padding:14px 30px;
+    border:none;
+    border-radius:40px;
+    background: linear-gradient(135deg, #ff4d6d, #ff758c);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:0 10px 20px rgba(255,77,109,0.4);
+    transition:transform 0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.corazones{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.corazon{
+    position:absolute;
+    bottom:-20px;
+    font-size:20px;
+    animation: flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+    from{transform:translateY(0); opacity:1;}
+    to{transform:translateY(-100vh); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="corazones"></div>
+
+<div class="contenedor">
+    <img id="img" class="imagen" src="">
+    <div class="texto">
+        <h1>Para Ti ❤️</h1>
+        <p id="frase"></p>
+    </div>
+    <button onclick="siguiente()">Siguiente 💕</button>
+</div>
+
+<script>
+const slides = [
+    {
+        img:'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80',
+        frase:'Feliz aniversario mi amor, se que lo nuestro esta siendo muy dificil y todo pero queiero la vida contigo mi amor te amo mi chinita hermosa💖'
+    },
+    {
+        img:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80',
+        frase:'Se estoy aprendiendo cosas contigo y todo me encanta y si nos llegamos a separar no podria hacerlo :( pero te amoo y eso lo se muy bn mi amor ✨'
+    },
+    {
+        img:'https://images.unsplash.com/photo-1504198458649-3128b932f49b?auto=format&fit=crop&w=800&q=80',
+        frase:'No me importa la distancia ni todo el tiempo que nos tome para estar juntos quierooo estar contigoooo mi amorrr 🌹'
+    },
+    {
+        img:'https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=800&q=80',
+        frase:'No llegue a terminarlo :( lo siento muchooo no quierooo q te alejes de miiii vida 💘'
+    },
+    {
+        img:'https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=800&q=80',
+        frase:'💘'
+    },
+    {
+        img:'https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=800&q=80',
+        frase:'💘'
+    },
+    {
+        img:'https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=800&q=80',
+        frase:'💘'
+    }
+];
+
+let i = 0;
+const img = document.getElementById('img');
+const frase = document.getElementById('frase');
+
+function mostrar(){
+    img.style.opacity = 0;
+    img.style.transform = 'scale(1.1)';
+    setTimeout(()=>{
+        img.src = slides[i].img;
+        frase.innerText = slides[i].frase;
+        img.style.opacity = 1;
+        img.style.transform = 'scale(1)';
+    },400);
+}
+
+function siguiente(){
+    i = (i + 1) % slides.length;
+    mostrar();
+}
+
+mostrar();
+
+// corazones flotando
+const cont = document.querySelector('.corazones');
+setInterval(()=>{
+    const c = document.createElement('div');
+    c.classList.add('corazon');
+    c.innerHTML = '❤️';
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.animationDuration = (4 + Math.random()*3) + 's';
+    cont.appendChild(c);
+    setTimeout(()=>c.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
